@@ -430,21 +430,7 @@ method.
 
 These plots are derived directly from `benchmarks/python/csv/benchmark_results_python_new.csv`.
 
-
-## 15. Spending time
-
-I spent more than 18 hours on the initial implementation and additional time on
-the extended experiments, benchmarking, plotting, and report update.      
-
-------------------------------------------------------------------------------------
-| ---------> I did not update this section because I spent many many hours, and I  | 
-| ---------> do not exactly know how many hours. And I am preparing to implement   |
-| ---------> the idea in modern C++ (Based on standard 20) and copmare it to       | 
-| ---------> the STL algorithms.                                                   |
-------------------------------------------------------------------------------------
-
-
-## 16. Conclusion
+## 15. Conclusion
 
 The implementation follows the three-data-structure hint, avoids dictionary
 access during heap movement, and preserves the the reference implementation Dijkstra logic while

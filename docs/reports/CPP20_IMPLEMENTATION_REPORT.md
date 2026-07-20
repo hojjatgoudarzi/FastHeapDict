@@ -393,16 +393,7 @@ runtime by method, and runtime relative to `FastHeapDict`.
 
 These plots are derived directly from `benchmark_results_cpp20.csv`.
 
-## 15. Spending time
-
-This C++20 extension required additional implementation, debugging, and
-benchmarking work beyond the Python project. The work included translating the
-three-part `FastHeapDict` design to C++20, implementing the standard-library
-baselines, matching the Python timing rule, adding command-line options,
-producing CSV and TXT output, fixing the project naming, and preparing the
-plotting script and plots for the final benchmark run.
-
-## 16. Conclusion
+## 15. Conclusion
 
 The C++20 implementation confirms the main idea of the Python project in a
 compiled-language setting. The same permanent-slot priority queue design works
