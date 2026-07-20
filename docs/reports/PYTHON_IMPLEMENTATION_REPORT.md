@@ -218,16 +218,14 @@ the baseline; values greater than `1.00x` mean that the method is slower than
 Experiment 1 keeps the density ratio fixed at `0.25` and changes the number of
 vertices. This isolates the effect of increasing graph size.
 
-+-------+-----------+---------+---------------+------------------+----------------------+---------+
-| n     | Edges     | Density | alpha = E/V^2 | FastHeapDict (s) | heapq duplicates (s) | Speedup |
-+-------+-----------+---------+---------------+------------------+----------------------+---------+
-| 500   | 31,188    | 0.2500  | 0.1248        | 0.011012         | 0.017174             | 1.56x   |
-| 1,000 | 124,875   | 0.2500  | 0.1249        | 0.050831         | 0.087618             | 1.72x   |
-| 1,500 | 281,062   | 0.2500  | 0.1249        | 0.123136         | 0.225713             | 1.83x   |
-| 2,000 | 499,750   | 0.2500  | 0.1249        | 0.219494         | 0.439641             | 2.00x   |
-| 2,500 | 780,938   | 0.2500  | 0.1250        | 0.353779         | 0.754767             | 2.13x   |
-| 3,000 | 1,124,625 | 0.2500  | 0.1250        | 0.514629         | 1.162547             | 2.26x   |
-+-------+-----------+---------+---------------+------------------+----------------------+---------+
+| n | Edges | Density | alpha = E/V^2 | FastHeapDict (s) | heapq duplicates (s) | Speedup |
+| --- | --- | --- | --- | --- | --- | --- |
+| 500 | 31,188 | 0.2500 | 0.1248 | 0.011012 | 0.017174 | 1.56x |
+| 1,000 | 124,875 | 0.2500 | 0.1249 | 0.050831 | 0.087618 | 1.72x |
+| 1,500 | 281,062 | 0.2500 | 0.1249 | 0.123136 | 0.225713 | 1.83x |
+| 2,000 | 499,750 | 0.2500 | 0.1249 | 0.219494 | 0.439641 | 2.00x |
+| 2,500 | 780,938 | 0.2500 | 0.1250 | 0.353779 | 0.754767 | 2.13x |
+| 3,000 | 1,124,625 | 0.2500 | 0.1250 | 0.514629 | 1.162547 | 2.26x |
 
 The speedup increases as the graph becomes larger. At `n = 3000`, the graph has
 `1,124,625` edges and `FastHeapDict` reaches a speedup of `2.26x` over the
@@ -239,20 +237,18 @@ The speedup increases as the graph becomes larger. At `n = 3000`, the graph has
 Experiment 2 fixes `n = 1500` and changes the density ratio. This isolates the
 effect of graph density.
 
-+---------+-----------+---------------+------------------+----------------------+---------+--------+
-| Density | Edges     | alpha = E/V^2 | FastHeapDict (s) | heapq duplicates (s) | Speedup | Status |
-+---------+-----------+---------------+------------------+----------------------+---------+--------+
-| 1.0     | 1,124,250 | 0.4997        | 0.525043         | 0.828719             | 1.58x   | WORKS  |
-| 0.75    | 843,188   | 0.3748        | 0.378336         | 0.687985             | 1.82x   | WORKS  |
-| 0.50    | 562,125   | 0.2498        | 0.254433         | 0.530906             | 2.09x   | WORKS  |
-| 0.35    | 393,488   | 0.1749        | 0.179481         | 0.350887             | 1.96x   | WORKS  |
-| 0.25    | 281,062   | 0.1249        | 0.128292         | 0.230599             | 1.80x   | WORKS  |
-| 0.15    | 168,638   | 0.0750        | 0.075458         | 0.127205             | 1.69x   | WORKS  |
-| 0.10    | 112,425   | 0.0500        | 0.049055         | 0.077510             | 1.58x   | WORKS  |
-| 0.075   | 84,319    | 0.0375        | 0.035483         | 0.054400             | 1.53x   | WORKS  |
-| 0.050   | 56,212    | 0.0250        | 0.023186         | 0.032880             | 1.42x   | WORKS  |
-| 0.030   | 33,728    | 0.0150        | 0.014442         | 0.017834             | 1.23x   | WORKS  |
-+---------+-----------+---------------+------------------+----------------------+---------+--------+
+| Density | Edges | alpha = E/V^2 | FastHeapDict (s) | heapq duplicates (s) | Speedup | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1.0 | 1,124,250 | 0.4997 | 0.525043 | 0.828719 | 1.58x | WORKS |
+| 0.75 | 843,188 | 0.3748 | 0.378336 | 0.687985 | 1.82x | WORKS |
+| 0.50 | 562,125 | 0.2498 | 0.254433 | 0.530906 | 2.09x | WORKS |
+| 0.35 | 393,488 | 0.1749 | 0.179481 | 0.350887 | 1.96x | WORKS |
+| 0.25 | 281,062 | 0.1249 | 0.128292 | 0.230599 | 1.80x | WORKS |
+| 0.15 | 168,638 | 0.0750 | 0.075458 | 0.127205 | 1.69x | WORKS |
+| 0.10 | 112,425 | 0.0500 | 0.049055 | 0.077510 | 1.58x | WORKS |
+| 0.075 | 84,319 | 0.0375 | 0.035483 | 0.054400 | 1.53x | WORKS |
+| 0.050 | 56,212 | 0.0250 | 0.023186 | 0.032880 | 1.42x | WORKS |
+| 0.030 | 33,728 | 0.0150 | 0.014442 | 0.017834 | 1.23x | WORKS |
 
 `FastHeapDict` was faster than the duplicate-entry `heapq` implementation at
 every tested density. The smallest tested density ratio where `FastHeapDict`
@@ -276,14 +272,12 @@ The methods compared in this experiment were:
 - `heapq_duplicates`;
 - `heapdict`.
 
-+------------------+-----------------+---------------------------------+---------+---------+----------------------+---------------+
-| Method           | Median time (s) | Method time / FastHeapDict time | Updates | Pops    | Stale duplicate pops | Max heap size |
-+------------------+-----------------+---------------------------------+---------+---------+----------------------+---------------+
-| FastHeapDict     | 0.049316        | 1.00x                           | 112,049 | 899     | 0                    | 898           |
-| pqdict           | 0.075793        | 1.54x                           | 112,049 | 899     | 0                    | 898           |
-| heapq_duplicates | 0.077155        | 1.56x                           | 112,048 | 111,001 | 110,103              | 111,270       |
-| heapdict         | 0.310943        | 6.31x                           | 112,049 | 899     | 0                    | 897           |
-+------------------+-----------------+---------------------------------+---------+---------+----------------------+---------------+
+| Method | Median time (s) | Method time / FastHeapDict time | Updates | Pops | Stale duplicate pops | Max heap size |
+| --- | --- | --- | --- | --- | --- | --- |
+| FastHeapDict | 0.049316 | 1.00x | 112,049 | 899 | 0 | 898 |
+| pqdict | 0.075793 | 1.54x | 112,049 | 899 | 0 | 898 |
+| heapq_duplicates | 0.077155 | 1.56x | 112,048 | 111,001 | 110,103 | 111,270 |
+| heapdict | 0.310943 | 6.31x | 112,049 | 899 | 0 | 897 |
 
 `FastHeapDict` was the fastest method in this experiment. It was:
 
@@ -322,15 +316,13 @@ The updated Experiment 4 compares all four methods:
 The table below reports the median Dijkstra running time for each method on
 each randomized graph seed. Lower time is better.
 
-+------+--------------+---------+---------------+------------------+------------+----------------------+--------------+
-| Seed | Active sinks | Edges   | alpha = E/V^2 | FastHeapDict (s) | pqdict (s) | heapq duplicates (s) | heapdict (s) |
-+------+--------------+---------+---------------+------------------+------------+----------------------+--------------+
-| 11   | 310          | 281,062 | 0.1249        | 0.115639         | 0.176482   | 0.230186             | 0.720432     |
-| 22   | 271          | 281,062 | 0.1249        | 0.104813         | 0.157949   | 0.202247             | 0.618762     |
-| 33   | 251          | 281,062 | 0.1249        | 0.103220         | 0.151738   | 0.186197             | 0.584799     |
-| 44   | 372          | 281,062 | 0.1249        | 0.127484         | 0.196769   | 0.291498             | 0.819822     |
-| 55   | 293          | 281,062 | 0.1249        | 0.112752         | 0.173773   | 0.217738             | 0.686238     |
-+------+--------------+---------+---------------+------------------+------------+----------------------+--------------+
+| Seed | Active sinks | Edges | alpha = E/V^2 | FastHeapDict (s) | pqdict (s) | heapq duplicates (s) | heapdict (s) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 11 | 310 | 281,062 | 0.1249 | 0.115639 | 0.176482 | 0.230186 | 0.720432 |
+| 22 | 271 | 281,062 | 0.1249 | 0.104813 | 0.157949 | 0.202247 | 0.618762 |
+| 33 | 251 | 281,062 | 0.1249 | 0.103220 | 0.151738 | 0.186197 | 0.584799 |
+| 44 | 372 | 281,062 | 0.1249 | 0.127484 | 0.196769 | 0.291498 | 0.819822 |
+| 55 | 293 | 281,062 | 0.1249 | 0.112752 | 0.173773 | 0.217738 | 0.686238 |
 
 `FastHeapDict` was the fastest method on every randomized graph seed. The
 ordering was consistent across all five seeds:
@@ -345,14 +337,12 @@ graph seeds. Lower median time is better. The relative columns in this table are
 computed from the median times in the same table, so the ratios can be verified
 directly from the reported values.
 
-+------------------+-----------------+-----------------------------+--------------------------+------------------------------------------------------------+
-| Method           | Median time (s) | Speedup vs heapq duplicates | Time / FastHeapDict time | Summary                                                    |
-+------------------+-----------------+-----------------------------+--------------------------+------------------------------------------------------------+
-| FastHeapDict     | 0.112752        | 1.93x                       | 1.00x                    | fastest method                                             |
-| pqdict           | 0.173773        | 1.25x                       | 1.54x                    | faster than heapq_duplicates, but slower than FastHeapDict |
-| heapq_duplicates | 0.217738        | 1.00x                       | 1.93x                    | duplicate-entry baseline                                   |
-| heapdict         | 0.686238        | 0.32x                       | 6.09x                    | slower than both heapq_duplicates and FastHeapDict         |
-+------------------+-----------------+-----------------------------+--------------------------+------------------------------------------------------------+
+| Method | Median time (s) | Speedup vs heapq duplicates | Time / FastHeapDict time | Summary |
+| --- | --- | --- | --- | --- |
+| FastHeapDict | 0.112752 | 1.93x | 1.00x | fastest method |
+| pqdict | 0.173773 | 1.25x | 1.54x | faster than heapq_duplicates, but slower than FastHeapDict |
+| heapq_duplicates | 0.217738 | 1.00x | 1.93x | duplicate-entry baseline |
+| heapdict | 0.686238 | 0.32x | 6.09x | slower than both heapq_duplicates and FastHeapDict |
 
 The benchmark output also reports the median of the per-seed relative ratios.
 For `pqdict`, that value is `1.28x` speedup over `heapq_duplicates`, while the
@@ -364,14 +354,12 @@ and the same interpretation.
 The next table summarizes the median heap-operation behavior across the same
 five randomized graph seeds.
 
-+------------------+----------------+-------------+-----------------------------+----------------------+
-| Method           | Median updates | Median pops | Median stale duplicate pops | Median max heap size |
-+------------------+----------------+-------------+-----------------------------+----------------------+
-| FastHeapDict     | 221,866        | 1,044       | 0                           | 1,434                |
-| pqdict           | 221,866        | 1,044       | 0                           | 1,434                |
-| heapq_duplicates | 221,865        | 219,751     | 218,708                     | 221,116              |
-| heapdict         | 221,866        | 1,044       | 0                           | 1,434                |
-+------------------+----------------+-------------+-----------------------------+----------------------+
+| Method | Median updates | Median pops | Median stale duplicate pops | Median max heap size |
+| --- | --- | --- | --- | --- |
+| FastHeapDict | 221,866 | 1,044 | 0 | 1,434 |
+| pqdict | 221,866 | 1,044 | 0 | 1,434 |
+| heapq_duplicates | 221,865 | 219,751 | 218,708 | 221,116 |
+| heapdict | 221,866 | 1,044 | 0 | 1,434 |
 
 
 This diagnostic table counts high-level priority-queue activity. It explains why the duplicate-entry 

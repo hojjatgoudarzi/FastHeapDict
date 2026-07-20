@@ -69,13 +69,11 @@ a language-specific class name.
 
 The main structural mapping is:
 
-+------------------+----------------------------------------+------------------------------------------+
-| Python structure | C++20 structure                        | Purpose                                  |
-+------------------+----------------------------------------+------------------------------------------+
-| `_slot`          | `std::unordered_map<Key, std::size_t>` | maps each key to a permanent slot        |
-| `_pos`           | `std::vector<int>`                     | maps each slot to the current heap index |
-| `_heap`          | `std::vector<Node>`                    | stores binary-heap entries               |
-+------------------+----------------------------------------+------------------------------------------+
+| Python structure | C++20 structure | Purpose |
+| --- | --- | --- |
+| `_slot` | `std::unordered_map<Key, std::size_t>` | maps each key to a permanent slot |
+| `_pos` | `std::vector<int>` | maps each slot to the current heap index |
+| `_heap` | `std::vector<Node>` | stores binary-heap entries |
 
 Each C++ heap node stores the same logical information as the Python heap entry:
 
@@ -219,16 +217,14 @@ is slower than `FastHeapDict`.
 Experiment 1 keeps the density ratio fixed at `0.25` and changes the number of
 vertices. This isolates the effect of increasing graph size.
 
-+-------+-----------+---------+---------------+------------------+------------------------------------+---------+
-| n     | Edges     | Density | alpha = E/V^2 | FastHeapDict (s) | std::priority_queue duplicates (s) | Speedup |
-+-------+-----------+---------+---------------+------------------+------------------------------------+---------+
-| 500   | 31,188    | 0.2500  | 0.1248        | 0.000778         | 0.008943                           | 11.50x  |
-| 1,000 | 124,875   | 0.2500  | 0.1249        | 0.003122         | 0.041968                           | 13.44x  |
-| 1,500 | 281,062   | 0.2500  | 0.1249        | 0.008582         | 0.103429                           | 12.05x  |
-| 2,000 | 499,750   | 0.2500  | 0.1249        | 0.010428         | 0.106022                           | 10.17x  |
-| 2,500 | 780,938   | 0.2500  | 0.1250        | 0.015138         | 0.176501                           | 11.66x  |
-| 3,000 | 1,124,625 | 0.2500  | 0.1250        | 0.015592         | 0.270049                           | 17.32x  |
-+-------+-----------+---------+---------------+------------------+------------------------------------+---------+
+| n | Edges | Density | alpha = E/V^2 | FastHeapDict (s) | std::priority_queue duplicates (s) | Speedup |
+| --- | --- | --- | --- | --- | --- | --- |
+| 500 | 31,188 | 0.2500 | 0.1248 | 0.000778 | 0.008943 | 11.50x |
+| 1,000 | 124,875 | 0.2500 | 0.1249 | 0.003122 | 0.041968 | 13.44x |
+| 1,500 | 281,062 | 0.2500 | 0.1249 | 0.008582 | 0.103429 | 12.05x |
+| 2,000 | 499,750 | 0.2500 | 0.1249 | 0.010428 | 0.106022 | 10.17x |
+| 2,500 | 780,938 | 0.2500 | 0.1250 | 0.015138 | 0.176501 | 11.66x |
+| 3,000 | 1,124,625 | 0.2500 | 0.1250 | 0.015592 | 0.270049 | 17.32x |
 
 `FastHeapDict` was faster than the duplicate-entry `std::priority_queue`
 baseline for every graph size in this experiment. At `n = 500`, the speedup was
@@ -246,20 +242,18 @@ strategies becomes even more visible.
 Experiment 2 fixes `n = 1500` and changes the density ratio. This isolates the
 effect of graph density.
 
-+---------+-----------+---------------+------------------+------------------------------------+---------+--------+
-| Density | Edges     | alpha = E/V^2 | FastHeapDict (s) | std::priority_queue duplicates (s) | Speedup | Status |
-+---------+-----------+---------------+------------------+------------------------------------+---------+--------+
-| 1       | 1,124,250 | 0.4997        | 0.008486         | 0.121276                           | 14.29x  | WORKS  |
-| 0.75    | 843,188   | 0.3748        | 0.008039         | 0.125288                           | 15.59x  | WORKS  |
-| 0.5     | 562,125   | 0.2498        | 0.006937         | 0.121001                           | 17.44x  | WORKS  |
-| 0.35    | 393,488   | 0.1749        | 0.005080         | 0.079402                           | 15.63x  | WORKS  |
-| 0.25    | 281,062   | 0.1249        | 0.004099         | 0.054588                           | 13.32x  | WORKS  |
-| 0.15    | 168,638   | 0.0750        | 0.002380         | 0.031310                           | 13.16x  | WORKS  |
-| 0.1     | 112,425   | 0.0500        | 0.001884         | 0.022632                           | 12.01x  | WORKS  |
-| 0.075   | 84,319    | 0.0375        | 0.001447         | 0.015353                           | 10.61x  | WORKS  |
-| 0.05    | 56,212    | 0.0250        | 0.000920         | 0.009725                           | 10.57x  | WORKS  |
-| 0.03    | 33,728    | 0.0150        | 0.000585         | 0.005647                           | 9.65x   | WORKS  |
-+---------+-----------+---------------+------------------+------------------------------------+---------+--------+
+| Density | Edges | alpha = E/V^2 | FastHeapDict (s) | std::priority_queue duplicates (s) | Speedup | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1,124,250 | 0.4997 | 0.008486 | 0.121276 | 14.29x | WORKS |
+| 0.75 | 843,188 | 0.3748 | 0.008039 | 0.125288 | 15.59x | WORKS |
+| 0.5 | 562,125 | 0.2498 | 0.006937 | 0.121001 | 17.44x | WORKS |
+| 0.35 | 393,488 | 0.1749 | 0.005080 | 0.079402 | 15.63x | WORKS |
+| 0.25 | 281,062 | 0.1249 | 0.004099 | 0.054588 | 13.32x | WORKS |
+| 0.15 | 168,638 | 0.0750 | 0.002380 | 0.031310 | 13.16x | WORKS |
+| 0.1 | 112,425 | 0.0500 | 0.001884 | 0.022632 | 12.01x | WORKS |
+| 0.075 | 84,319 | 0.0375 | 0.001447 | 0.015353 | 10.61x | WORKS |
+| 0.05 | 56,212 | 0.0250 | 0.000920 | 0.009725 | 10.57x | WORKS |
+| 0.03 | 33,728 | 0.0150 | 0.000585 | 0.005647 | 9.65x | WORKS |
 
 `FastHeapDict` was faster than the duplicate-entry `std::priority_queue`
 baseline at every tested density. The smallest tested density ratio was `0.03`,
@@ -284,14 +278,12 @@ The methods compared in this experiment were:
    - `std_set_decrease_key`;
    - `std_multiset_duplicates`.
 
-+-------------------------------+-----------------+--------------------------+-------------------------------------------+---------+---------+----------------------+---------------+
-| Method                        | Median time (s) | Time / FastHeapDict time | Speedup vs std::priority_queue duplicates | Updates | Pops    | Stale duplicate pops | Max heap size |
-+-------------------------------+-----------------+--------------------------+-------------------------------------------+---------+---------+----------------------+---------------+
-| FastHeapDict                  | 0.001842        | 1.00x                    | 10.51x                                    | 112,033 | 899     | 0                    | 897           |
-| std_priority_queue_duplicates | 0.019360        | 10.51x                   | 1.00x                                     | 112,032 | 111,001 | 110,103              | 111,243       |
-| std_set_decrease_key          | 0.010513        | 5.71x                    | 1.84x                                     | 112,033 | 899     | 0                    | 897           |
-| std_multiset_duplicates       | 0.021280        | 11.55x                   | 0.91x                                     | 112,032 | 111,001 | 110,103              | 111,243       |
-+-------------------------------+-----------------+--------------------------+-------------------------------------------+---------+---------+----------------------+---------------+
+| Method | Median time (s) | Time / FastHeapDict time | Speedup vs std::priority_queue duplicates | Updates | Pops | Stale duplicate pops | Max heap size |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| FastHeapDict | 0.001842 | 1.00x | 10.51x | 112,033 | 899 | 0 | 897 |
+| std_priority_queue_duplicates | 0.019360 | 10.51x | 1.00x | 112,032 | 111,001 | 110,103 | 111,243 |
+| std_set_decrease_key | 0.010513 | 5.71x | 1.84x | 112,033 | 899 | 0 | 897 |
+| std_multiset_duplicates | 0.021280 | 11.55x | 0.91x | 112,032 | 111,001 | 110,103 | 111,243 |
 
 `FastHeapDict` was the fastest method in this experiment. It was
 `10.51x` faster than the duplicate-entry
@@ -316,15 +308,13 @@ uses graph seeds `11`, `22`, `33`, `44`, and `55`.
 The table below reports the median Dijkstra running time for each method on each
 randomized graph seed. Lower time is better.
 
-+------+--------------+---------+---------------+------------------+------------------------------------+---------------------------+------------------------------+
-| Seed | Active sinks | Edges   | alpha = E/V^2 | FastHeapDict (s) | std::priority_queue duplicates (s) | std::set decrease-key (s) | std::multiset duplicates (s) |
-+------+--------------+---------+---------------+------------------+------------------------------------+---------------------------+------------------------------+
-| 11   | 308          | 281,062 | 0.1249        | 0.003304         | 0.055201                           | 0.057951                  | 0.113341                     |
-| 22   | 270          | 281,062 | 0.1249        | 0.002832         | 0.049830                           | 0.045843                  | 0.095882                     |
-| 33   | 303          | 281,062 | 0.1249        | 0.003855         | 0.050241                           | 0.051738                  | 0.117295                     |
-| 44   | 265          | 281,062 | 0.1249        | 0.003021         | 0.042370                           | 0.043169                  | 0.097723                     |
-| 55   | 311          | 281,062 | 0.1249        | 0.003348         | 0.056428                           | 0.058424                  | 0.110485                     |
-+------+--------------+---------+---------------+------------------+------------------------------------+---------------------------+------------------------------+
+| Seed | Active sinks | Edges | alpha = E/V^2 | FastHeapDict (s) | std::priority_queue duplicates (s) | std::set decrease-key (s) | std::multiset duplicates (s) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 11 | 308 | 281,062 | 0.1249 | 0.003304 | 0.055201 | 0.057951 | 0.113341 |
+| 22 | 270 | 281,062 | 0.1249 | 0.002832 | 0.049830 | 0.045843 | 0.095882 |
+| 33 | 303 | 281,062 | 0.1249 | 0.003855 | 0.050241 | 0.051738 | 0.117295 |
+| 44 | 265 | 281,062 | 0.1249 | 0.003021 | 0.042370 | 0.043169 | 0.097723 |
+| 55 | 311 | 281,062 | 0.1249 | 0.003348 | 0.056428 | 0.058424 | 0.110485 |
 
 `FastHeapDict` was the fastest method on every randomized graph seed. The
 duplicate-entry `std::priority_queue` baseline was consistently much slower than
@@ -334,14 +324,12 @@ method on all five seeds.
 The next table summarizes the median running time across the five randomized
 graph seeds.
 
-+-------------------------------+-----------------+-------------------------------------------+--------------------------+-------------------------------------+
-| Method                        | Median time (s) | Speedup vs std::priority_queue duplicates | Time / FastHeapDict time | Summary                             |
-+-------------------------------+-----------------+-------------------------------------------+--------------------------+-------------------------------------+
-| FastHeapDict                  | 0.003304        | 15.20x                                    | 1.00x                    | fastest method                      |
-| std_priority_queue_duplicates | 0.050241        | 1.00x                                     | 15.20x                   | duplicate-entry baseline            |
-| std_set_decrease_key          | 0.051738        | 0.97x                                     | 15.66x                   | tree-based decrease-key alternative |
-| std_multiset_duplicates       | 0.110485        | 0.45x                                     | 33.44x                   | duplicate-entry tree baseline       |
-+-------------------------------+-----------------+-------------------------------------------+--------------------------+-------------------------------------+
+| Method | Median time (s) | Speedup vs std::priority_queue duplicates | Time / FastHeapDict time | Summary |
+| --- | --- | --- | --- | --- |
+| FastHeapDict | 0.003304 | 15.20x | 1.00x | fastest method |
+| std_priority_queue_duplicates | 0.050241 | 1.00x | 15.20x | duplicate-entry baseline |
+| std_set_decrease_key | 0.051738 | 0.97x | 15.66x | tree-based decrease-key alternative |
+| std_multiset_duplicates | 0.110485 | 0.45x | 33.44x | duplicate-entry tree baseline |
 
 Using the median running times across the five graph seeds, `FastHeapDict` was
 `15.20x` faster than the duplicate-entry
@@ -354,14 +342,12 @@ about `15.66x` slower than `FastHeapDict`. The
 The next table summarizes the median high-level priority-queue behavior across
 the five randomized graph seeds.
 
-+-------------------------------+----------------+-------------+-----------------------------+----------------------+
-| Method                        | Median updates | Median pops | Median stale duplicate pops | Median max heap size |
-+-------------------------------+----------------+-------------+-----------------------------+----------------------+
-| FastHeapDict                  | 229,248        | 1,054       | 0                           | 1,435                |
-| std_priority_queue_duplicates | 229,247        | 227,251     | 226,198                     | 228,498              |
-| std_set_decrease_key          | 229,248        | 1,054       | 0                           | 1,435                |
-| std_multiset_duplicates       | 229,247        | 227,251     | 226,198                     | 228,498              |
-+-------------------------------+----------------+-------------+-----------------------------+----------------------+
+| Method | Median updates | Median pops | Median stale duplicate pops | Median max heap size |
+| --- | --- | --- | --- | --- |
+| FastHeapDict | 229,248 | 1,054 | 0 | 1,435 |
+| std_priority_queue_duplicates | 229,247 | 227,251 | 226,198 | 228,498 |
+| std_set_decrease_key | 229,248 | 1,054 | 0 | 1,435 |
+| std_multiset_duplicates | 229,247 | 227,251 | 226,198 | 228,498 |
 
 This diagnostic view shows the same structural pattern seen in Experiment 3.
 `FastHeapDict` and `std::set` avoid stale duplicate pops and keep the maximum
