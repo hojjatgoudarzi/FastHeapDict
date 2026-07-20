@@ -1,0 +1,198 @@
+Python:   3.12.13
+Platform: Linux-7.0.12-201.fc44.x86_64-x86_64-with-glibc2.43
+CSV: benchmarks/python/csv/benchmark_results_python.csv
+Self-tests: PASS (hashing + 100 PQ sequences + 500 graphs)
+
+========== Experiment 1: Changing number of nodes ==========
+Fixed density ratio: 0.25
+
+Experiment 1: changing number of nodes | n=500, density=0.25
+V=500, E=31,188, density=0.2500 of complete, alpha=E/V^2=0.1248, active_sinks=123
+  FastHeapDict     median=0.011012 s, speedup_vs_heapq=1.56x, time_vs_fast=1.00x
+  heapq_duplicates median=0.017174 s, speedup_vs_heapq=1.00x, time_vs_fast=1.56x
+
+Experiment 1: changing number of nodes | n=1000, density=0.25
+V=1,000, E=124,875, density=0.2500 of complete, alpha=E/V^2=0.1249, active_sinks=248
+  FastHeapDict     median=0.050831 s, speedup_vs_heapq=1.72x, time_vs_fast=1.00x
+  heapq_duplicates median=0.087618 s, speedup_vs_heapq=1.00x, time_vs_fast=1.72x
+
+Experiment 1: changing number of nodes | n=1500, density=0.25
+V=1,500, E=281,062, density=0.2500 of complete, alpha=E/V^2=0.1249, active_sinks=373
+  FastHeapDict     median=0.123136 s, speedup_vs_heapq=1.83x, time_vs_fast=1.00x
+  heapq_duplicates median=0.225713 s, speedup_vs_heapq=1.00x, time_vs_fast=1.83x
+
+Experiment 1: changing number of nodes | n=2000, density=0.25
+V=2,000, E=499,750, density=0.2500 of complete, alpha=E/V^2=0.1249, active_sinks=498
+  FastHeapDict     median=0.219494 s, speedup_vs_heapq=2.00x, time_vs_fast=1.00x
+  heapq_duplicates median=0.439641 s, speedup_vs_heapq=1.00x, time_vs_fast=2.00x
+
+Experiment 1: changing number of nodes | n=2500, density=0.25
+V=2,500, E=780,938, density=0.2500 of complete, alpha=E/V^2=0.1250, active_sinks=623
+  FastHeapDict     median=0.353779 s, speedup_vs_heapq=2.13x, time_vs_fast=1.00x
+  heapq_duplicates median=0.754767 s, speedup_vs_heapq=1.00x, time_vs_fast=2.13x
+
+Experiment 1: changing number of nodes | n=3000, density=0.25
+V=3,000, E=1,124,625, density=0.2500 of complete, alpha=E/V^2=0.1250, active_sinks=748
+  FastHeapDict     median=0.514629 s, speedup_vs_heapq=2.26x, time_vs_fast=1.00x
+  heapq_duplicates median=1.162547 s, speedup_vs_heapq=1.00x, time_vs_fast=2.26x
+
+========== Experiment 2: Changing density ratio ==========
+Fixed n: 1500
+
+Experiment 2: changing density ratio | n=1500, density=1.0
+V=1,500, E=1,124,250, density=1.0000 of complete, alpha=E/V^2=0.4997, active_sinks=750
+  FastHeapDict     median=0.525043 s, speedup_vs_heapq=1.58x, time_vs_fast=1.00x
+  heapq_duplicates median=0.828719 s, speedup_vs_heapq=1.00x, time_vs_fast=1.58x
+
+Experiment 2: changing density ratio | n=1500, density=0.75
+V=1,500, E=843,188, density=0.7500 of complete, alpha=E/V^2=0.3748, active_sinks=750
+  FastHeapDict     median=0.378336 s, speedup_vs_heapq=1.82x, time_vs_fast=1.00x
+  heapq_duplicates median=0.687985 s, speedup_vs_heapq=1.00x, time_vs_fast=1.82x
+
+Experiment 2: changing density ratio | n=1500, density=0.5
+V=1,500, E=562,125, density=0.5000 of complete, alpha=E/V^2=0.2498, active_sinks=748
+  FastHeapDict     median=0.254433 s, speedup_vs_heapq=2.09x, time_vs_fast=1.00x
+  heapq_duplicates median=0.530906 s, speedup_vs_heapq=1.00x, time_vs_fast=2.09x
+
+Experiment 2: changing density ratio | n=1500, density=0.35
+V=1,500, E=393,488, density=0.3500 of complete, alpha=E/V^2=0.1749, active_sinks=523
+  FastHeapDict     median=0.179481 s, speedup_vs_heapq=1.96x, time_vs_fast=1.00x
+  heapq_duplicates median=0.350887 s, speedup_vs_heapq=1.00x, time_vs_fast=1.96x
+
+Experiment 2: changing density ratio | n=1500, density=0.25
+V=1,500, E=281,062, density=0.2500 of complete, alpha=E/V^2=0.1249, active_sinks=373
+  FastHeapDict     median=0.128292 s, speedup_vs_heapq=1.80x, time_vs_fast=1.00x
+  heapq_duplicates median=0.230599 s, speedup_vs_heapq=1.00x, time_vs_fast=1.80x
+
+Experiment 2: changing density ratio | n=1500, density=0.15
+V=1,500, E=168,638, density=0.1500 of complete, alpha=E/V^2=0.0750, active_sinks=223
+  FastHeapDict     median=0.075458 s, speedup_vs_heapq=1.69x, time_vs_fast=1.00x
+  heapq_duplicates median=0.127205 s, speedup_vs_heapq=1.00x, time_vs_fast=1.69x
+
+Experiment 2: changing density ratio | n=1500, density=0.1
+V=1,500, E=112,425, density=0.1000 of complete, alpha=E/V^2=0.0500, active_sinks=148
+  FastHeapDict     median=0.049055 s, speedup_vs_heapq=1.58x, time_vs_fast=1.00x
+  heapq_duplicates median=0.077510 s, speedup_vs_heapq=1.00x, time_vs_fast=1.58x
+
+Experiment 2: changing density ratio | n=1500, density=0.075
+V=1,500, E=84,319, density=0.0750 of complete, alpha=E/V^2=0.0375, active_sinks=111
+  FastHeapDict     median=0.035483 s, speedup_vs_heapq=1.53x, time_vs_fast=1.00x
+  heapq_duplicates median=0.054400 s, speedup_vs_heapq=1.00x, time_vs_fast=1.53x
+
+Experiment 2: changing density ratio | n=1500, density=0.05
+V=1,500, E=56,212, density=0.0500 of complete, alpha=E/V^2=0.0250, active_sinks=73
+  FastHeapDict     median=0.023186 s, speedup_vs_heapq=1.42x, time_vs_fast=1.00x
+  heapq_duplicates median=0.032880 s, speedup_vs_heapq=1.00x, time_vs_fast=1.42x
+
+Experiment 2: changing density ratio | n=1500, density=0.03
+V=1,500, E=33,728, density=0.0300 of complete, alpha=E/V^2=0.0150, active_sinks=43
+  FastHeapDict     median=0.014442 s, speedup_vs_heapq=1.23x, time_vs_fast=1.00x
+  heapq_duplicates median=0.017834 s, speedup_vs_heapq=1.00x, time_vs_fast=1.23x
+
+Experiment 2 summary:
+  requested=1.0000, actual=1.0000, alpha=0.4997, speedup=1.58x -> WORKS
+  requested=0.7500, actual=0.7500, alpha=0.3748, speedup=1.82x -> WORKS
+  requested=0.5000, actual=0.5000, alpha=0.2498, speedup=2.09x -> WORKS
+  requested=0.3500, actual=0.3500, alpha=0.1749, speedup=1.96x -> WORKS
+  requested=0.2500, actual=0.2500, alpha=0.1249, speedup=1.80x -> WORKS
+  requested=0.1500, actual=0.1500, alpha=0.0750, speedup=1.69x -> WORKS
+  requested=0.1000, actual=0.1000, alpha=0.0500, speedup=1.58x -> WORKS
+  requested=0.0750, actual=0.0750, alpha=0.0375, speedup=1.53x -> WORKS
+  requested=0.0500, actual=0.0500, alpha=0.0250, speedup=1.42x -> WORKS
+  requested=0.0300, actual=0.0300, alpha=0.0150, speedup=1.23x -> WORKS
+Smallest tested density that works: requested=0.0300, actual=0.0300, alpha=0.0150, speedup=1.23x
+
+========== Experiment 3: Priority queue comparison ==========
+Methods included:
+  - FastHeapDict
+  - pqdict
+  - heapdict
+  - heapq_duplicates
+
+Experiment 3: priority queue comparison | n=1500, density=0.1
+V=1,500, E=112,425, density=0.1000 of complete, alpha=E/V^2=0.0500, active_sinks=148
+  FastHeapDict     median=0.049316 s, speedup_vs_heapq=1.56x, time_vs_fast=1.00x
+  pqdict           median=0.075793 s, speedup_vs_heapq=1.02x, time_vs_fast=1.54x
+  heapdict         median=0.310943 s, speedup_vs_heapq=0.25x, time_vs_fast=6.31x
+  heapq_duplicates median=0.077155 s, speedup_vs_heapq=1.00x, time_vs_fast=1.56x
+
+========== Experiment 4: Randomized dense stress graphs ==========
+Fixed n: 1500
+Fixed density ratio: 0.25
+Methods included:
+  - FastHeapDict
+  - pqdict
+  - heapdict
+  - heapq_duplicates
+
+Experiment 4: randomized dense stress graphs | seed=11, n=1500, density=0.25
+V=1,500, E=281,062, density=0.2500 of complete, alpha=E/V^2=0.1249, active_sinks=310
+  FastHeapDict     median=0.115639 s, speedup_vs_heapq=1.99x, time_vs_fast=1.00x
+  pqdict           median=0.176482 s, speedup_vs_heapq=1.30x, time_vs_fast=1.53x
+  heapdict         median=0.720432 s, speedup_vs_heapq=0.32x, time_vs_fast=6.23x
+  heapq_duplicates median=0.230186 s, speedup_vs_heapq=1.00x, time_vs_fast=1.99x
+
+Experiment 4: randomized dense stress graphs | seed=22, n=1500, density=0.25
+V=1,500, E=281,062, density=0.2500 of complete, alpha=E/V^2=0.1249, active_sinks=271
+  FastHeapDict     median=0.104813 s, speedup_vs_heapq=1.93x, time_vs_fast=1.00x
+  pqdict           median=0.157949 s, speedup_vs_heapq=1.28x, time_vs_fast=1.51x
+  heapdict         median=0.618762 s, speedup_vs_heapq=0.33x, time_vs_fast=5.90x
+  heapq_duplicates median=0.202247 s, speedup_vs_heapq=1.00x, time_vs_fast=1.93x
+
+Experiment 4: randomized dense stress graphs | seed=33, n=1500, density=0.25
+V=1,500, E=281,062, density=0.2500 of complete, alpha=E/V^2=0.1249, active_sinks=251
+  FastHeapDict     median=0.103220 s, speedup_vs_heapq=1.80x, time_vs_fast=1.00x
+  pqdict           median=0.151738 s, speedup_vs_heapq=1.23x, time_vs_fast=1.47x
+  heapdict         median=0.584799 s, speedup_vs_heapq=0.32x, time_vs_fast=5.67x
+  heapq_duplicates median=0.186197 s, speedup_vs_heapq=1.00x, time_vs_fast=1.80x
+
+Experiment 4: randomized dense stress graphs | seed=44, n=1500, density=0.25
+V=1,500, E=281,062, density=0.2500 of complete, alpha=E/V^2=0.1249, active_sinks=372
+  FastHeapDict     median=0.127484 s, speedup_vs_heapq=2.29x, time_vs_fast=1.00x
+  pqdict           median=0.196769 s, speedup_vs_heapq=1.48x, time_vs_fast=1.54x
+  heapdict         median=0.819822 s, speedup_vs_heapq=0.36x, time_vs_fast=6.43x
+  heapq_duplicates median=0.291498 s, speedup_vs_heapq=1.00x, time_vs_fast=2.29x
+
+Experiment 4: randomized dense stress graphs | seed=55, n=1500, density=0.25
+V=1,500, E=281,062, density=0.2500 of complete, alpha=E/V^2=0.1249, active_sinks=293
+  FastHeapDict     median=0.112752 s, speedup_vs_heapq=1.93x, time_vs_fast=1.00x
+  pqdict           median=0.173773 s, speedup_vs_heapq=1.25x, time_vs_fast=1.54x
+  heapdict         median=0.686238 s, speedup_vs_heapq=0.32x, time_vs_fast=6.09x
+  heapq_duplicates median=0.217738 s, speedup_vs_heapq=1.00x, time_vs_fast=1.93x
+
+Experiment 4 summary:
+  seed=11, active_sinks=310
+    FastHeapDict     median=0.115639 s, speedup_vs_heapq=1.99x, time_vs_fast=1.00x -> WORKS
+    pqdict           median=0.176482 s, speedup_vs_heapq=1.30x, time_vs_fast=1.53x -> WORKS
+    heapdict         median=0.720432 s, speedup_vs_heapq=0.32x, time_vs_fast=6.23x -> not faster
+    heapq_duplicates median=0.230186 s, speedup_vs_heapq=1.00x, time_vs_fast=1.99x -> heapq baseline
+  seed=22, active_sinks=271
+    FastHeapDict     median=0.104813 s, speedup_vs_heapq=1.93x, time_vs_fast=1.00x -> WORKS
+    pqdict           median=0.157949 s, speedup_vs_heapq=1.28x, time_vs_fast=1.51x -> WORKS
+    heapdict         median=0.618762 s, speedup_vs_heapq=0.33x, time_vs_fast=5.90x -> not faster
+    heapq_duplicates median=0.202247 s, speedup_vs_heapq=1.00x, time_vs_fast=1.93x -> heapq baseline
+  seed=33, active_sinks=251
+    FastHeapDict     median=0.103220 s, speedup_vs_heapq=1.80x, time_vs_fast=1.00x -> WORKS
+    pqdict           median=0.151738 s, speedup_vs_heapq=1.23x, time_vs_fast=1.47x -> WORKS
+    heapdict         median=0.584799 s, speedup_vs_heapq=0.32x, time_vs_fast=5.67x -> not faster
+    heapq_duplicates median=0.186197 s, speedup_vs_heapq=1.00x, time_vs_fast=1.80x -> heapq baseline
+  seed=44, active_sinks=372
+    FastHeapDict     median=0.127484 s, speedup_vs_heapq=2.29x, time_vs_fast=1.00x -> WORKS
+    pqdict           median=0.196769 s, speedup_vs_heapq=1.48x, time_vs_fast=1.54x -> WORKS
+    heapdict         median=0.819822 s, speedup_vs_heapq=0.36x, time_vs_fast=6.43x -> not faster
+    heapq_duplicates median=0.291498 s, speedup_vs_heapq=1.00x, time_vs_fast=2.29x -> heapq baseline
+  seed=55, active_sinks=293
+    FastHeapDict     median=0.112752 s, speedup_vs_heapq=1.93x, time_vs_fast=1.00x -> WORKS
+    pqdict           median=0.173773 s, speedup_vs_heapq=1.25x, time_vs_fast=1.54x -> WORKS
+    heapdict         median=0.686238 s, speedup_vs_heapq=0.32x, time_vs_fast=6.09x -> not faster
+    heapq_duplicates median=0.217738 s, speedup_vs_heapq=1.00x, time_vs_fast=1.93x -> heapq baseline
+Median randomized-graph speedup_vs_heapq for FastHeapDict: 1.93x across 5 graph seeds
+Median randomized-graph speedup_vs_heapq for pqdict: 1.28x across 5 graph seeds
+Median randomized-graph speedup_vs_heapq for heapdict: 0.32x across 5 graph seeds
+Median randomized-graph speedup_vs_heapq for heapq_duplicates: 1.00x across 5 graph seeds
+Median randomized-graph time_vs_fast for FastHeapDict: 1.00x across 5 graph seeds
+Median randomized-graph time_vs_fast for pqdict: 1.53x across 5 graph seeds
+Median randomized-graph time_vs_fast for heapdict: 6.09x across 5 graph seeds
+Median randomized-graph time_vs_fast for heapq_duplicates: 1.93x across 5 graph seeds
+
+CSV written to: benchmarks/python/csv/benchmark_results_python.csv

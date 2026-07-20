@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use FastHeapDict, please cite this software and the accompanying paper once its bibliographic record is available."
+title: "FastHeapDict"
+type: software
+version: 1.0.0
+date-released: 2026-07-18
+authors:
+  - family-names: "Torabi Goudarzi"
+    given-names: "Hojjat"
+license: MIT
+abstract: "Python and C++20 implementations of an indexed binary min-heap using permanent slot indexing for efficient decrease-key operations."
+keywords:
+  - priority queue
+  - binary heap
+  - decrease-key
+  - Dijkstra
+  - algorithms
