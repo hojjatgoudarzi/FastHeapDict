@@ -1,39 +1,16 @@
-# Python
+# Author = Hojjat T. Goudarzi
+/build/
+/dist/
+/wheelhouse/
+/_skbuild/
+*.egg-info/
+*.so
+*.pyd
+*.dylib
+*.o
 __pycache__/
-*.py[cod]
 .pytest_cache/
 .venv/
-venv/
-dist/
-build/
-*.egg-info/
-
-# CMake / C++
-cpp20/build*/
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-Makefile
-*.o
-*.obj
-*.a
-*.so
-*.dll
-*.dylib
-*.exe
-
-# LaTeX generated files
-paper/*.aux
-paper/*.bbl
-paper/*.blg
-paper/*.log
-paper/*.out
-paper/*.synctex.gz
-paper/*.fdb_latexmk
-paper/*.fls
-
-# Editors / OS
-.vscode/
 .idea/
+.vscode/
 .DS_Store
-Thumbs.db

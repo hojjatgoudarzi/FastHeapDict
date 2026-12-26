@@ -1,0 +1,8 @@
+c coordinates intentionally out of order
+p aux sp co 6
+v 6 -800 90
+v 1 -100 20
+v 4 400 -10
+v 3 200 0
+v 5 500 60
+v 2 0 5

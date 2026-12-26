@@ -1,0 +1,44 @@
+# Author = Hojjat T. Goudarzi
+[build-system]
+requires = ["scikit-build-core>=0.11,<2", "pybind11>=3.0,<4"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "fastheapdict"
+version = "2.0.0"
+description = "Native C++20 indexed mutable priority queues and graph search algorithms"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Hojjat T. Goudarzi"}]
+keywords = ["priority queue", "heap", "decrease-key", "graph", "pathfinding"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Software Development :: Libraries",
+]
+[project.urls]
+Repository = "https://github.com/hojjatgoudarzi/FastHeapDict"
+Documentation = "https://github.com/hojjatgoudarzi/FastHeapDict/blob/v2.0.0/README.md"
+Issues = "https://github.com/hojjatgoudarzi/FastHeapDict/issues"
+Changelog = "https://github.com/hojjatgoudarzi/FastHeapDict/blob/v2.0.0/CHANGELOG.md"
+
+[tool.scikit-build]
+cmake.version = ">=3.20"
+cmake.build-type = "Release"
+wheel.packages = ["src/fastheapdict"]
+build.tool-args = ["-j2"]
+sdist.include = ["include/**", "bindings/**", "src/fastheapdict/*.py", "tests/cpp/*.cpp", "tests/python/*.py", "tests/fixtures/*", "cmake/**", "docs/**", "examples/**", "CMakeLists.txt", "LICENSE", "README.md"]
+sdist.exclude = ["build/**", "dist/**", ".git/**", "**/__pycache__/**", "**/.pytest_cache/**", ".pytest_cache/**", "**/*.pyc"]
+
+[tool.scikit-build.cmake.define]
+FASTHEAPDICT_BUILD_PYTHON = "ON"
+FASTHEAPDICT_INSTALL_CPP = "OFF"
+FASTHEAPDICT_BUILD_TESTS = "OFF"

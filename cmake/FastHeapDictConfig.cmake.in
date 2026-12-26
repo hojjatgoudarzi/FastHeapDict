@@ -1,0 +1,4 @@
+# Author = Hojjat T. Goudarzi
+@PACKAGE_INIT@
+include("${CMAKE_CURRENT_LIST_DIR}/FastHeapDictTargets.cmake")
+check_required_components(FastHeapDict)
