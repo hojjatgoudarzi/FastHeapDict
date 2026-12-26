@@ -55,10 +55,35 @@ void pbbs(const std::filesystem::path& fixtures){
                 "WeightedEdgeArray 0 1 -1","WeightedEdgeArray 0 1 0.001"})
         invalid(s,[](auto& in){io::pbbs_weighted(in,6,2);});
 }
+void scenario_lengths(){
+    for(const std::string s:{"0","-0","0.000","-.0",".5","1.","1.25","1e+2","1e-3",
+                             "1e-323","2.2250738585072014e-308","1.7976931348623157e308",
+                             "0e999999","0e-999999"}){
+        assert(io::detail::valid_scenario_length(s));
+#if defined(__APPLE__) || defined(__linux__)
+        assert(io::detail::scenario_length_c_locale(s));
+#endif
+    }
+    for(const std::string s:{"","+0","+1","-1","-1e-100","nan","inf","-inf","1e","1e+",
+                             "1e309","1e-9999","-1e-9999","1e-324","1.2.3","1,2","0x1p2",
+                             "1abc"," 1","1 ",".","-","--1","1e+-2"}){
+        assert(!io::detail::valid_scenario_length(s));
+#if defined(__APPLE__) || defined(__linux__)
+        assert(!io::detail::scenario_length_c_locale(s));
+#endif
+    }
+}
 void movingai(const std::filesystem::path& fixtures){
     auto f=fixture(fixtures/"tiny.map");auto grid=io::movingai_map(f);
     assert(grid.width==5&&grid.height==4&&grid.open.size()==20&&!grid.passable(3,0));
     auto scen=fixture(fixtures/"tiny.scen");auto rows=io::movingai_scenarios(scen,grid,"tiny.map");assert(rows.size()==2);
+    std::istringstream scientific("version 1\n0 tiny.map 5 4 0 0 4 3 7.00e+0\n");
+    auto reference=io::movingai_scenarios(scientific,grid,"tiny.map");
+    assert(reference.size()==1&&reference[0].reported_octile_length=="7.00e+0");
+    for(const std::string s: {"+7","-1","1e309","1e-9999","7junk","0x1p2","1,2"}){
+        std::istringstream malformed("version 1\n0 tiny.map 5 4 0 0 4 3 "+s+"\n");
+        reject([&]{io::movingai_scenarios(malformed,grid,"tiny.map");});
+    }
     auto p=io::grid_four_neighbor(grid);auto graph=io::to_dynamic_strict(p.graph);
     assert(graph.check_invariants()&&graph.arcs()==p.graph.arcs());
     fastheapdict::DenseFastHeapDict<K,P> q(grid.open.size());
@@ -79,6 +104,6 @@ void movingai(const std::filesystem::path& fixtures){
         invalid(s,[&](auto& in){io::movingai_scenarios(in,grid,"tiny.map");});
 }
 int main(int argc,char** argv){
-    assert(argc==2);std::filesystem::path f=argv[1];dimacs(f);pbbs(f);movingai(f);
+    assert(argc==2);std::filesystem::path f=argv[1];dimacs(f);pbbs(f);scenario_lengths();movingai(f);
     std::cout<<"PASS DIMACS graph/coordinates, CSR static and dynamic checks, PBBS exact fixed point, MovingAI 4-neighbor fixtures, malformed input cases\n";
 }

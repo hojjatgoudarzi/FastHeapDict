@@ -1,5 +1,6 @@
 # Author = Hojjat T. Goudarzi
-# SHA256 of frozen headers; fastheapdict.hpp is normalized to its frozen version.
+# SHA256 of original frozen headers; fastheapdict.hpp is normalized to its frozen version.
+# graph_loaders.hpp is the original research digest, not the release macOS portability revision.
 9fbf203611c9ffd7f7489f481fe31b42fad81ca9a4046702b20e9bcf7cea6325  include/fastheapdict/algorithms/incremental_graph.hpp
 eb5adb0a7d636ec2103027fecbe8b4c25702ad342c23aa492326a29f0e1beac4  include/fastheapdict/algorithms/static_graph.hpp
 b41f673a9d420100721368e5420d3c567c0e57e1fbb2a01bab63c5d9321f501b  include/fastheapdict/eager_registry_queue.hpp

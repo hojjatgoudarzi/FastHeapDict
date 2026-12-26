@@ -10,6 +10,15 @@
 #include <utility>
 #include <cmath>
 #include <locale>
+#if defined(__APPLE__) || defined(__linux__)
+#include <cerrno>
+#include <cstdlib>
+#include <limits>
+#include <locale.h>
+#endif
+#ifdef __APPLE__
+#include <xlocale.h>
+#endif
 
 namespace fastheapdict::io {
 using graph::Vertex;using graph::Cost;using graph::Arc;using graph::CSRGraph;
@@ -185,6 +194,56 @@ struct GridScenario{
     Vertex source,goal;
     std::string reported_octile_length;
 };
+namespace detail {
+#if defined(__APPLE__) || defined(__linux__)
+// The C numeric locale avoids dependence on the caller's locale.
+struct ScenarioNumericLocale {
+    locale_t value=::newlocale(LC_ALL_MASK,"C",nullptr);
+    ScenarioNumericLocale(){
+        if(!value)throw std::runtime_error("cannot initialize C numeric locale");
+    }
+    ~ScenarioNumericLocale(){::freelocale(value);}
+    ScenarioNumericLocale(const ScenarioNumericLocale&)=delete;
+    ScenarioNumericLocale& operator=(const ScenarioNumericLocale&)=delete;
+};
+
+inline bool scenario_length_c_locale(const std::string& token){
+    // Match decimal from_chars syntax, not the extended syntax of strtod_l.
+    if(token.empty()||token.front()=='+'||
+       token.find_first_not_of("0123456789.eE+-")!=std::string::npos)return false;
+    static const ScenarioNumericLocale locale;
+    char* end=nullptr;
+    const int saved_errno=errno;
+    errno=0;
+    const double length=::strtod_l(token.c_str(),&end,locale.value);
+    const int conversion_errno=errno;
+    errno=saved_errno;
+    if(end==token.c_str()||end!=token.c_str()+token.size()||
+       !std::isfinite(length)||length<0)return false;
+    if(conversion_errno==ERANGE&&length==std::numeric_limits<double>::max())return false;
+    // A nonzero significand rounded to zero is an out-of-range conversion.
+    if(length==0){
+        const auto exponent=token.find_first_of("eE");
+        const auto nonzero=token.find_first_of("123456789");
+        if(nonzero!=std::string::npos&&nonzero<exponent)return false;
+    }
+    return true;
+}
+#endif
+
+inline bool valid_scenario_length(const std::string& token){
+#ifdef __APPLE__
+    // Apple libc++ does not provide the floating-point from_chars overload
+    // on all supported SDKs. Keep the reference length as text.
+    return scenario_length_c_locale(token);
+#else
+    double length=0;
+    const auto r=std::from_chars(token.data(),token.data()+token.size(),length);
+    return r.ec==std::errc{}&&r.ptr==token.data()+token.size()&&
+           std::isfinite(length)&&length>=0;
+#endif
+}
+}
 // Retain the official length as text; it is NOT the oracle for our 4-connected
 // unit-cost conversion. Reject scaling and mixed-map scenarios.
 inline std::vector<GridScenario> movingai_scenarios(std::istream& in,const GridMap& grid,
@@ -204,9 +263,7 @@ inline std::vector<GridScenario> movingai_scenarios(std::istream& in,const GridM
         const auto sx=number<std::size_t>(f[4]),sy=number<std::size_t>(f[5]),
                    gx=number<std::size_t>(f[6]),gy=number<std::size_t>(f[7]);
         if(!grid.passable(sx,sy)||!grid.passable(gx,gy))throw std::runtime_error("blocked scenario endpoints");
-        double length=0;
-        auto r=std::from_chars(f[8].data(),f[8].data()+f[8].size(),length);
-        if(r.ec!=std::errc{}||r.ptr!=f[8].data()+f[8].size()||!std::isfinite(length)||length<0)
+        if(!detail::valid_scenario_length(f[8]))
             throw std::runtime_error("invalid scenario length");
         rows.push_back({number<std::size_t>(f[0]),f[1],grid.id(sx,sy),grid.id(gx,gy),f[8]});
     }

@@ -31,6 +31,7 @@ fi
 RUN=("$CONDA" run --no-capture-output --name "$ENV_NAME")
 unset PYTHONPATH PYTHONHOME
 export PYTHONNOUSERSITE=1
+export CMAKE_BUILD_PARALLEL_LEVEL=${CMAKE_BUILD_PARALLEL_LEVEL:-2}
 "${RUN[@]}" python -c '
 import sys
 if sys.version_info[:2] != (3, 12):

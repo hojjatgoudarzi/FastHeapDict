@@ -34,7 +34,6 @@ Changelog = "https://github.com/hojjatgoudarzi/FastHeapDict/blob/v2.0.0/CHANGELO
 cmake.version = ">=3.20"
 cmake.build-type = "Release"
 wheel.packages = ["src/fastheapdict"]
-build.tool-args = ["-j2"]
 sdist.include = ["include/**", "bindings/**", "src/fastheapdict/*.py", "tests/cpp/*.cpp", "tests/python/*.py", "tests/fixtures/*", "cmake/**", "docs/**", "examples/**", "CMakeLists.txt", "LICENSE", "README.md"]
 sdist.exclude = ["build/**", "dist/**", ".git/**", "**/__pycache__/**", "**/.pytest_cache/**", ".pytest_cache/**", "**/*.pyc"]
 
