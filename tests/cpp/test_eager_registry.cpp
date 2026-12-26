@@ -143,21 +143,29 @@ template<bool RH> void wrap_cluster(){
     std::cout<<"PASS wraparound constant-hash 255-record cluster, narrow IDs, dense range check\n";
 }
 
-// Construct a long run of distinct home buckets, no hash collision.
+// The exact probe count requires adjacent home buckets on every standard library.
+struct IdentityHash {
+    static inline std::uint64_t calls=0;
+    std::size_t operator()(unsigned k) const noexcept {
+        ++calls;return static_cast<std::size_t>(k);
+    }
+};
+
 template<bool RH>
 std::uint64_t deletion_barrier(){
-    FlatEagerQueue<unsigned,int,4,std::less<int>,Hash,Equal,std::uint32_t,true,RH> q;
+    FlatEagerQueue<unsigned,int,4,std::less<int>,IdentityHash,Equal,std::uint32_t,true,RH> q;
     q.reserve(128);
+    assert(q.bucket_count()==256);
     for(unsigned k=0;k<128;++k)q.insert(k,static_cast<int>(k));
     const auto before=q.counts();
-    const auto hashes=Hash::calls;
+    const auto hashes=IdentityHash::calls;
     for(unsigned t=0;t<128;++t){
         assert(q.pop().first==0);
         assert(q.insert(0,0));
         assert(q.check_invariants());
     }
     const auto after=q.counts();
-    assert(Hash::calls-hashes==128);
+    assert(IdentityHash::calls-hashes==128);
     assert(after.bucket_shifts==before.bucket_shifts);
     const auto probes=after.deletion_probes-before.deletion_probes;
     assert(probes==(RH?128:128*128));
