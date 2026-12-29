@@ -577,4 +577,4 @@ If the software is useful in your research, cite the corresponding version and p
 
 ## License
 
-MIT License. Copyright (c) 2026 Hojjat Torabi Goudarzi.
+MIT License. Copyright (c) 2026 Hojjat T. Goudarzi.
